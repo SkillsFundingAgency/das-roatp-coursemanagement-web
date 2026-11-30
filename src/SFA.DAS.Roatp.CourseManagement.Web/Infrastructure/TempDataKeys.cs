@@ -3,7 +3,7 @@
     public static class TempDataKeys
     {
         public const string SelectedAddressTempDataKey = "SelectedAddressTempDataKey";
-        public const string ShowStandardDeletedBannerTempDataKey = "ShowStandardDeletedBannerTempDataKey";
+        public const string StandardDeletedBannerTempDataKey = "StandardDeletedBannerTempDataKey";
         public const string ShowStandardAddBannerTempDataKey = "ShowStandardAddBannerTempDataKey";
         public const string ShowVenueAddBannerTempDataKey = "ShowVenueAddBannerTempDataKey";
         public const string ProviderLocationTempDataKey = "ProviderLocationTempDataKey";

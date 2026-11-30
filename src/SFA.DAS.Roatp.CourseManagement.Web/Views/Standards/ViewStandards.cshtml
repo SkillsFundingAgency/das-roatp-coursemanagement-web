@@ -12,7 +12,7 @@
 
 @if (Model.ShowNotificationBannerDeleteStandard)
 {
-    <partial name="~/Views/Standards/StandardsPartials/_StandardDeleteNotificationBanner.cshtml" />
+    <partial name="~/Views/Standards/StandardsPartials/_StandardDeleteNotificationBanner.cshtml" model="Model.Banner"  />
 }
 @if (Model.ShowNotificationBannerAddStandard)
 {
