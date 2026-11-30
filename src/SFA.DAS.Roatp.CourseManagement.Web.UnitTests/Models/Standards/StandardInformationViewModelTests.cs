@@ -3,6 +3,7 @@ using AutoFixture.NUnit4;
 using FluentAssertions;
 using NUnit.Framework;
 using SFA.DAS.Roatp.CourseManagement.Application.Courses.Queries.GetProviderAvailableCourseDetails;
+using SFA.DAS.Roatp.CourseManagement.Application.ProviderStandards.Queries.GetProviderCourseDetails;
 using SFA.DAS.Roatp.CourseManagement.Application.Standards.Queries.GetStandardInformation;
 using SFA.DAS.Roatp.CourseManagement.Web.Models.Standards;
 
@@ -44,6 +45,27 @@ namespace SFA.DAS.Roatp.CourseManagement.Web.UnitTests.Models.Standards
                 option.WithMapping<StandardInformationViewModel>(c => c.ApprovalBody, v => v.RegulatorName);
                 option.WithMapping<StandardInformationViewModel>(c => c.LastDateStarts, v => v.LastDateStarts);
                 option.WithMapping<StandardInformationViewModel>(c => c.IfateReferenceNumber, v => v.IfateReferenceNumber);
+                option.WithMapping<StandardInformationViewModel>(c => c.LearningType, v => v.LearningType);
+                option.ExcludingMissingMembers();
+                return option;
+            });
+        }
+
+        [Test, AutoData]
+        public void Operator_TransformsFromGetProviderCourseDetailsQueryResult(GetProviderCourseDetailsQueryResult source)
+        {
+            StandardInformationViewModel sut = source;
+
+            sut.Should().BeEquivalentTo(source, option =>
+            {
+                option.WithMapping<StandardInformationViewModel>(c => c.LarsCode, v => v.LarsCode);
+                option.WithMapping<StandardInformationViewModel>(c => c.Level, v => v.Level);
+                option.WithMapping<StandardInformationViewModel>(r => r.CourseName, m => m.CourseName);
+                option.WithMapping<StandardInformationViewModel>(c => c.Sector, v => v.Sector);
+                option.WithMapping<StandardInformationViewModel>(c => c.RegulatorName, v => v.RegulatorName);
+                option.WithMapping<StandardInformationViewModel>(c => c.LastDateStarts, v => v.LastDateStarts);
+                option.WithMapping<StandardInformationViewModel>(c => c.IFateReferenceNumber, v => v.IfateReferenceNumber);
+                option.WithMapping<StandardInformationViewModel>(c => c.LearningType, v => v.LearningType);
                 option.WithMapping<StandardInformationViewModel>(c => c.LearningType, v => v.LearningType);
                 option.ExcludingMissingMembers();
                 return option;

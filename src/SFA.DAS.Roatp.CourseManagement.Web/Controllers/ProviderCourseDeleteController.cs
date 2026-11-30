@@ -1,11 +1,9 @@
-﻿using System;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using SFA.DAS.Roatp.CourseManagement.Application.ProviderStandards.Queries.GetProviderCourseDetails;
 using SFA.DAS.Roatp.CourseManagement.Application.Standards.Commands.DeleteCourseLocations;
-using SFA.DAS.Roatp.CourseManagement.Application.Standards.Queries.GetStandardInformation;
 using SFA.DAS.Roatp.CourseManagement.Domain.Models.Constants;
 using SFA.DAS.Roatp.CourseManagement.Web.Filters;
 using SFA.DAS.Roatp.CourseManagement.Web.Infrastructure;
@@ -34,20 +32,18 @@ public class ProviderCourseDeleteController : ControllerBase
     {
         _logger.LogInformation("Getting Standard information for ukprn {Ukprn} LarsCode {LarsCode}", Ukprn, larsCode);
 
-        var result = await _mediator.Send(new GetStandardInformationQuery(larsCode));
+        var courseDetailsResponse = await _mediator.Send(new GetProviderCourseDetailsQuery(Ukprn, larsCode));
 
-        if (result == null)
+        if (courseDetailsResponse == null)
         {
-            var message = $"Standard Standard information found for larscode {larsCode}";
-            _logger.LogError("Standard Standard information found for larscode {LarsCode}", larsCode);
-            throw new InvalidOperationException(message);
+            _logger.LogWarning("No data returned for ukprn {Ukprn} and LarsCode {LarsCode}. Redirecting to PageNotFound.", Ukprn, larsCode);
+
+            return View(ViewsPath.PageNotFoundPath);
         }
 
-        var standardResult = await _mediator.Send(new GetProviderCourseDetailsQuery(Ukprn, larsCode));
+        var model = (ConfirmDeleteStandardViewModel)courseDetailsResponse;
 
-        if (standardResult == null) return RedirectToRouteWithUkprn(RouteNames.ReviewYourDetails);
-
-        var model = (ConfirmDeleteStandardViewModel)result;
+        model.CancelLink = Url.RouteUrl(RouteNames.GetStandardDetails, new { ukprn = Ukprn, larsCode });
 
         return View(ViewPath, model);
     }
@@ -57,7 +53,7 @@ public class ProviderCourseDeleteController : ControllerBase
     {
         var command = new DeleteProviderCourseCommand(Ukprn, model.StandardInformation.LarsCode, UserId, UserDisplayName);
         await _mediator.Send(command);
-        TempData.Add(TempDataKeys.ShowStandardDeletedBannerTempDataKey, true);
+        TempData.Add(TempDataKeys.StandardDeletedBannerTempDataKey, model.CourseDisplayName);
 
         return RedirectToRouteWithUkprn(RouteNames.ViewStandards);
     }
