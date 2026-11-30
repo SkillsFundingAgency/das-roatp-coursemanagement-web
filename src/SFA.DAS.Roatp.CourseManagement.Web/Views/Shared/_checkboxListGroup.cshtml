@@ -1,4 +1,5 @@
-﻿@using SFA.DAS.Roatp.CourseManagement.Web.Models.Filters.FilterComponents
+﻿@using SFA.DAS.Roatp.CourseManagement.Web.Common.Constants
+@using SFA.DAS.Roatp.CourseManagement.Web.Models.Filters.FilterComponents
 @model CheckboxListFilterSectionViewModel
 
 <div class="govuk-form-group">
@@ -14,6 +15,8 @@
             }
 
             @await Html.PartialAsync("_checkboxItems", Model)
+
+            <p class="govuk-!-margin-top-4"><a href="@ExternalLinks.FindOutAboutFundingStatusessLink" target="_blank" class="govuk-link">Find out more about funding statuses (opens in a new tab)</a></p>
         </div>
     </fieldset>
 </div>
