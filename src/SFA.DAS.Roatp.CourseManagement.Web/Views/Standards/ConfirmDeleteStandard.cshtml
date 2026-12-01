@@ -1,4 +1,5 @@
-﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+﻿@using Humanizer
+@using Microsoft.AspNetCore.Mvc.TagHelpers
 @using SFA.DAS.DfESignIn.Auth.Extensions
 @using SFA.DAS.Roatp.CourseManagement.Web.Common.Constants
 @using SFA.DAS.Roatp.CourseManagement.Web.Models.Standards
@@ -38,7 +39,7 @@
                             Type
                         </th>
                         <td class="govuk-table__cell">
-                            @Model.StandardInformation.LearningType.GetDescription()
+                            @Model.StandardInformation.LearningType.ToString().Humanize()
                         </td>
                     </tr>
                     <tr class="govuk-table__row">
