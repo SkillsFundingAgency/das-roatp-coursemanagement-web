@@ -51,7 +51,6 @@ public class ShortCourseInformationViewModelTests
             option.WithMapping<ShortCourseInformationViewModel>(c => c.LastDateStarts, v => v.LastDateStarts);
             option.WithMapping<ShortCourseInformationViewModel>(c => c.IfateReferenceNumber, v => v.IfateReferenceNumber);
             option.WithMapping<ShortCourseInformationViewModel>(c => c.LearningType, v => v.LearningType);
-            option.WithMapping<ShortCourseInformationViewModel>(c => c.LearningType, v => v.LearningType);
             option.WithMapping<ShortCourseInformationViewModel>(c => c.Duration, v => v.Duration);
             option.WithMapping<ShortCourseInformationViewModel>(c => c.DurationUnits, v => v.DurationUnits);
             return option;
@@ -72,7 +71,6 @@ public class ShortCourseInformationViewModelTests
             option.WithMapping<ShortCourseInformationViewModel>(c => c.RegulatorName, v => v.RegulatorName);
             option.WithMapping<ShortCourseInformationViewModel>(c => c.LastDateStarts, v => v.LastDateStarts);
             option.WithMapping<ShortCourseInformationViewModel>(c => c.IFateReferenceNumber, v => v.IfateReferenceNumber);
-            option.WithMapping<ShortCourseInformationViewModel>(c => c.LearningType, v => v.LearningType);
             option.WithMapping<ShortCourseInformationViewModel>(c => c.LearningType, v => v.LearningType);
             option.WithMapping<ShortCourseInformationViewModel>(c => c.Duration, v => v.Duration);
             option.WithMapping<ShortCourseInformationViewModel>(c => c.DurationUnits, v => v.DurationUnits);
