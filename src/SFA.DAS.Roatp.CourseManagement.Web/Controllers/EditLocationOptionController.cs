@@ -52,7 +52,8 @@ public class EditLocationOptionController : ControllerBase
         if (!validatedResult.IsValid) ModelState.AddValidationErrors(validatedResult.Errors);
         if (!ModelState.IsValid)
         {
-            return View(submitModel);
+            var viewModel = new EditLocationOptionViewModel { };
+            return View(viewModel);
         }
 
         _logger.LogInformation("For Ukprn:{Ukprn} LarsCode:{LarsCode} the location option is being updated to {LocationOption}", Ukprn, larsCode, submitModel.LocationOption);
