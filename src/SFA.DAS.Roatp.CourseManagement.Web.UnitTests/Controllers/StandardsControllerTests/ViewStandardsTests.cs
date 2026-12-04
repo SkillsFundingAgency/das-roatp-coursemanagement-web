@@ -97,8 +97,8 @@ public class ViewStandardsTests
     {
         var tempDataMock = new Mock<ITempDataDictionary>();
         _controller.TempData = tempDataMock.Object;
-        object isStandardDeleted = true;
-        tempDataMock.Setup(t => t.TryGetValue(TempDataKeys.ShowStandardDeletedBannerTempDataKey, out isStandardDeleted));
+        object courseName = "Test Course";
+        tempDataMock.Setup(t => t.TryGetValue(TempDataKeys.StandardDeletedBannerTempDataKey, out courseName));
 
         object isStandardAdded = true;
         tempDataMock.Setup(t => t.TryGetValue(TempDataKeys.ShowStandardAddBannerTempDataKey, out isStandardAdded));
@@ -116,11 +116,11 @@ public class ViewStandardsTests
         model.Standards[0].IsRegulatedForProvider.Should().BeTrue();
         model.Standards[0].ConfirmRegulatedStandardUrl.Should().Be(GetConfirmRegulatedStandardLink);
         model.Standards[^1].ConfirmRegulatedStandardUrl.Should().Be(Empty);
-        model.ShowNotificationBannerDeleteStandard.Should().Be((bool)isStandardDeleted);
+        model.ShowNotificationBannerDeleteStandard.Should().BeTrue();
         model.ShowNotificationBannerAddStandard.Should().Be((bool)isStandardAdded);
         model.Filters.Route.Should().Be(RouteNames.ViewStandards);
-        object resposeDeleteTempDataValue = null;
-        tempDataMock.Verify(x => x.TryGetValue(TempDataKeys.ShowStandardDeletedBannerTempDataKey, out resposeDeleteTempDataValue), Times.Once);
+        tempDataMock.Verify(x => x.TryGetValue(TempDataKeys.StandardDeletedBannerTempDataKey, out courseName), Times.Once);
+        tempDataMock.Verify(t => t.Remove(TempDataKeys.StandardDeletedBannerTempDataKey), Times.Once);
         object resposeAddTempDataValue = null;
         tempDataMock.Verify(x => x.TryGetValue(TempDataKeys.ShowStandardAddBannerTempDataKey, out resposeAddTempDataValue), Times.Once);
     }

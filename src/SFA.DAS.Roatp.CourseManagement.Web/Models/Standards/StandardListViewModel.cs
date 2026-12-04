@@ -25,6 +25,7 @@ namespace SFA.DAS.Roatp.CourseManagement.Web.Models.Standards
         public BreadcrumbsViewModel Breadcrumbs { get; set; }
         public FiltersViewModel Filters { get; set; } = new() { Route = string.Empty };
         public PaginationViewModel Pagination { get; set; } = null;
+        public BannerViewModel Banner { get; set; } = new BannerViewModel();
 
         public void SetCourseValues()
         {

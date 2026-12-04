@@ -61,10 +61,12 @@ public class StandardsController : ControllerBase
             standard.ConfirmRegulatedStandardUrl = standard.IsApprovalPending ? Url.RouteUrl(RouteNames.GetConfirmRegulatedStandard, new { Ukprn, standard.LarsCode }) : string.Empty;
         }
 
-        TempData.TryGetValue(TempDataKeys.ShowStandardDeletedBannerTempDataKey, out var showStandardDeleteBanner);
-        if (showStandardDeleteBanner != null)
+        TempData.TryGetValue(TempDataKeys.StandardDeletedBannerTempDataKey, out var standardDeletedBannerData);
+        if (standardDeletedBannerData != null)
         {
             model.ShowNotificationBannerDeleteStandard = true;
+            model.Banner.CourseName = standardDeletedBannerData.ToString();
+            TempData.Remove(TempDataKeys.StandardDeletedBannerTempDataKey);
         }
 
         TempData.TryGetValue(TempDataKeys.ShowStandardAddBannerTempDataKey, out var showStandardAddBanner);
