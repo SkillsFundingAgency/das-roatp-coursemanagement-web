@@ -11,5 +11,6 @@
         public const string SelectedTrainingVenueAddressTempDataKey = "SelectedTrainingVenueAddressTempDataKey";
         public const string SaveShortCourseBannerTempDataKey = "SaveShortCourseBannerTempDataKey";
         public const string ShortCourseDeletedBannerTempDataKey = "ShortCourseDeletedBannerTempDataKey";
+        public const string RegulatedByTempDataKey = "RegulatedByTempDataKey";
     }
 }
