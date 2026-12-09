@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
 using MediatR;
 using Microsoft.Extensions.Logging;
+using SFA.DAS.Roatp.CourseManagement.Domain;
 using SFA.DAS.Roatp.CourseManagement.Domain.Interfaces;
 
 namespace SFA.DAS.Roatp.CourseManagement.Application.ProviderLocations.Commands.DeleteProviderLocation;
@@ -23,7 +25,13 @@ public class DeleteProviderLocationCommandHandler : IRequestHandler<DeleteProvid
     {
         _logger.LogInformation("Command triggered to delete course locations for ukprn:{Ukprn} id:{Id} from user:{UserId}", request.Ukprn, request.Id, request.UserId);
 
-        var statusCode = await _apiClient.Delete($"providers/{request.Ukprn}/locations/{request.Id}?userId={request.UserId}&userDisplayName={request.UserDisplayName}");
+        var statusCode = await _apiClient.Delete(
+            $"providers/{request.Ukprn}/locations/{request.Id}",
+            new Dictionary<string, string>
+            {
+                [Constants.RequestHeaders.UserId] = request.UserId,
+                [Constants.RequestHeaders.UserDisplayName] = request.UserDisplayName
+            });
 
         if (statusCode != HttpStatusCode.NoContent)
         {

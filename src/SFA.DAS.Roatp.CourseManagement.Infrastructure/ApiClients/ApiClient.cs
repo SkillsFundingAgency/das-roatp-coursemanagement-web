@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http;
@@ -77,13 +78,25 @@ namespace SFA.DAS.Roatp.CourseManagement.Infrastructure.ApiClients
             }
         }
 
-        public async Task<HttpStatusCode> Delete(string uri)
-        {
-            var requestMessage = new HttpRequestMessage(HttpMethod.Delete, uri);
-            var response = await _httpClient.SendAsync(requestMessage).ConfigureAwait(false);
+        public Task<HttpStatusCode> Delete(string uri) => Delete(uri, headers: null);
 
-            await LogErrorIfUnsuccessfulResponse(response);
-            return response.StatusCode;
+        public async Task<HttpStatusCode> Delete(string uri, IReadOnlyDictionary<string, string> headers)
+        {
+            using (var requestMessage = new HttpRequestMessage(HttpMethod.Delete, uri))
+            {
+                if (headers != null)
+                {
+                    foreach (KeyValuePair<string, string> header in headers)
+                    {
+                        requestMessage.Headers.TryAddWithoutValidation(header.Key, header.Value);
+                    }
+                }
+
+                var response = await _httpClient.SendAsync(requestMessage).ConfigureAwait(false);
+
+                await LogErrorIfUnsuccessfulResponse(response);
+                return response.StatusCode;
+            }
         }
 
         private async Task LogErrorIfUnsuccessfulResponse(HttpResponseMessage response)
