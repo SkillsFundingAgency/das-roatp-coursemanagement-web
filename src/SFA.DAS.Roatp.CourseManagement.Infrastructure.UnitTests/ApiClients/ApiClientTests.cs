@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using FluentAssertions;
+using FluentAssertions.Execution;
 using Microsoft.Extensions.Logging;
 using Moq;
 using Moq.Protected;
@@ -113,6 +114,43 @@ namespace SFA.DAS.Roatp.CourseManagement.Infrastructure.UnitTests.ApiClients
             _apiClient = new ApiClient(httpClient, logger.Object);
 
             Assert.ThrowsAsync<InvalidOperationException>(async () => await _apiClient.Get<List<Domain.ApiModels.Standard>>($"/Standards/{ukprn}"));
+        }
+
+        [Test]
+        public async Task WhenDeleting_ThenSendsUserDetailsAsHeaders()
+        {
+            HttpRequestMessage capturedRequest = null;
+            var handlerMock = new Mock<HttpMessageHandler>(MockBehavior.Strict);
+            handlerMock
+                .Protected()
+                .Setup<Task<HttpResponseMessage>>(
+                    "SendAsync",
+                    ItExpr.IsAny<HttpRequestMessage>(),
+                    ItExpr.IsAny<CancellationToken>())
+                .Callback<HttpRequestMessage, CancellationToken>((request, _) => capturedRequest = request)
+                .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.NoContent));
+
+            var httpClient = new HttpClient(handlerMock.Object)
+            {
+                BaseAddress = new Uri(RoatpCourseManagementOuterApiBaseAddress)
+            };
+            var apiClient = new ApiClient(httpClient, new Mock<ILogger<ApiClient>>().Object);
+            var headers = new Dictionary<string, string>
+            {
+                ["X-UserId"] = "user-1",
+                ["X-UserDisplayName"] = "José"
+            };
+
+            HttpStatusCode statusCode = await apiClient.Delete("providers/10000020/locations/location-id", headers);
+
+            using (new AssertionScope())
+            {
+                statusCode.Should().Be(HttpStatusCode.NoContent);
+                capturedRequest.Method.Should().Be(HttpMethod.Delete);
+                capturedRequest.RequestUri.Query.Should().BeEmpty();
+                capturedRequest.Headers.GetValues("X-UserId").Should().ContainSingle().Which.Should().Be("user-1");
+                capturedRequest.Headers.GetValues("X-UserDisplayName").Should().ContainSingle().Which.Should().Be("José");
+            }
         }
 
         [Test]
