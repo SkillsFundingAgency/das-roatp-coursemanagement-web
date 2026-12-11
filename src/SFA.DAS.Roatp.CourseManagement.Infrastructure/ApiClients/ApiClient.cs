@@ -78,18 +78,15 @@ namespace SFA.DAS.Roatp.CourseManagement.Infrastructure.ApiClients
             }
         }
 
-        public Task<HttpStatusCode> Delete(string uri) => Delete(uri, headers: null);
+        public Task<HttpStatusCode> Delete(string uri) => Delete(uri, new Dictionary<string, string>());
 
         public async Task<HttpStatusCode> Delete(string uri, IReadOnlyDictionary<string, string> headers)
         {
             using (var requestMessage = new HttpRequestMessage(HttpMethod.Delete, uri))
             {
-                if (headers != null)
+                foreach (KeyValuePair<string, string> header in headers)
                 {
-                    foreach (KeyValuePair<string, string> header in headers)
-                    {
-                        requestMessage.Headers.TryAddWithoutValidation(header.Key, header.Value);
-                    }
+                    requestMessage.Headers.TryAddWithoutValidation(header.Key, header.Value);
                 }
 
                 var response = await _httpClient.SendAsync(requestMessage).ConfigureAwait(false);
