@@ -2,6 +2,12 @@
 {
     public static class Constants
     {
+        public static class RequestHeaders
+        {
+            public const string UserId = "X-UserId";
+            public const string UserDisplayName = "X-UserDisplayName";
+        }
+
         public static class RegularExpressions
         {
             public const string UrlRegex = @"^(?:[Hh][Tt][Tt][Pp]([Ss])?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$";
