@@ -12,5 +12,7 @@
         public const string SaveShortCourseBannerTempDataKey = "SaveShortCourseBannerTempDataKey";
         public const string ShortCourseDeletedBannerTempDataKey = "ShortCourseDeletedBannerTempDataKey";
         public const string RegulatedByTempDataKey = "RegulatedByTempDataKey";
+        public const string ForecastSuccessBannerTempDataKey = "ForecastSuccessBannerTempDataKey";
+        public const string ForecastSuccessCourseTempDataKey = "ForecastSuccessCourseTempDataKey";
     }
 }

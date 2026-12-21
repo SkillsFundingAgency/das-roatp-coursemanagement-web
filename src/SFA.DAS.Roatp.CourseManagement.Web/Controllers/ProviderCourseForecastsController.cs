@@ -1,8 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using FluentValidation;
+﻿using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using SFA.DAS.Roatp.CourseManagement.Application.ProviderCourseForecasts.Commands.UpsertProviderCourseForecasts;
@@ -16,6 +12,10 @@ using SFA.DAS.Roatp.CourseManagement.Web.Factories;
 using SFA.DAS.Roatp.CourseManagement.Web.Infrastructure;
 using SFA.DAS.Roatp.CourseManagement.Web.Models;
 using SFA.DAS.Roatp.CourseManagement.Web.Models.Forecasts;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace SFA.DAS.Roatp.CourseManagement.Web.Controllers;
 
@@ -46,6 +46,14 @@ public class ProviderCourseForecastsController(IMediator _mediator, IValidator<C
             CourseLinks = new(standards.Select(s => new CourseLink(s.DisplayName, Url.RouteUrl(RouteNames.CourseForecasts, new { Ukprn, s.LarsCode }))).OrderBy(c => c.Name)),
             Breadcrumbs = _breadcrumbsFactory.Create(Url, breadcrumbModel)
         };
+
+        TempData.TryGetValue(TempDataKeys.ForecastSuccessBannerTempDataKey, out var showSuccessBanner);
+        if (showSuccessBanner != null)
+        {
+            model.ShowSuccessBanner = true;
+            TempData.TryGetValue(TempDataKeys.ForecastSuccessCourseTempDataKey, out var showSuccessCourseDisplayName);
+            model.SuccessCourseDisplayName = (string)showSuccessCourseDisplayName;
+        }
         return View(AllCoursesViewPath, model);
     }
 
@@ -84,6 +92,8 @@ public class ProviderCourseForecastsController(IMediator _mediator, IValidator<C
         if (!ModelState.IsValid) return await GetCourseForecasts(larsCode, cancellationToken);
         var forecasts = submitModel.Forecasts.Select(f => (UpsertForecastModel)f);
         await _mediator.Send(new UpsertProviderCourseForecastsCommand(Ukprn, larsCode, forecasts), cancellationToken);
+        TempData[TempDataKeys.ForecastSuccessBannerTempDataKey] = true;
+        TempData[TempDataKeys.ForecastSuccessCourseTempDataKey] = submitModel.CourseDisplayName;
         return RedirectToRoute(RouteNames.ForecastCourses, new { Ukprn });
     }
 }
