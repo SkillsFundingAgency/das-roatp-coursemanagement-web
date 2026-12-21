@@ -92,8 +92,8 @@ public class ProviderCourseForecastsController(IMediator _mediator, IValidator<C
         if (!ModelState.IsValid) return await GetCourseForecasts(larsCode, cancellationToken);
         var forecasts = submitModel.Forecasts.Select(f => (UpsertForecastModel)f);
         await _mediator.Send(new UpsertProviderCourseForecastsCommand(Ukprn, larsCode, forecasts), cancellationToken);
-        TempData.Add(TempDataKeys.ForecastSuccessBannerTempDataKey, true);
-        TempData.Add(TempDataKeys.ForecastSuccessCourseTempDataKey, submitModel.CourseDisplayName);
+        TempData[TempDataKeys.ForecastSuccessBannerTempDataKey] = true;
+        TempData[TempDataKeys.ForecastSuccessCourseTempDataKey] = submitModel.CourseDisplayName;
         return RedirectToRoute(RouteNames.ForecastCourses, new { Ukprn });
     }
 }
