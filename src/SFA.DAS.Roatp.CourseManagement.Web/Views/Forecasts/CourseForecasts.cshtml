@@ -17,6 +17,29 @@
 
         <p class="govuk-body">This can be an estimate and you are not committed to training this amount of learners. We will use this data for our own reporting.</p>
 
+        <details class="govuk-details">
+            <summary class="govuk-details__summary">
+                <span class="govuk-details__summary-text">
+                    Will adding a forecast affect my funding?
+                </span>
+            </summary>
+            <div class="govuk-details__text">
+                <p class="govuk-body">
+                    Adding your estimate will not impact your funding. As apprenticeship units are new, we want to understand how many learners are doing them.
+                </p>
+                <p class="govuk-body">
+                    Your estimates will not impact how many learners you can enrol, or when they’re allowed to start.
+                </p>
+            </div>
+        </details>
+
+        <h2 class="govuk-heading-l">
+            Estimated number of learners for each quarter
+        </h2>
+        <p class="govuk-body">
+            You can come back and edit these. Previous numbers may have been added by your team.
+        </p>
+
         <div class="govuk-!-margin-bottom-7">
           <div asp-show="@Model.ShowLastUpdatedDate">
               <p class="govuk-body"><span class="govuk-!-font-weight-bold">Last updated:</span> @Model.LastUpdatedDate</p>
@@ -27,6 +50,7 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
         <form method="post">
+            <input type="hidden" name="CourseDisplayName" value="@Model.CourseDisplayName" />
               @for (int i = 0; i < Model.Forecasts.Count; i++)
               {
                 <div esfa-validation-marker-for="@Model.Forecasts[i].EstimatedLearners" class="govuk-form-group">

@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using SFA.DAS.Roatp.CourseManagement.Application.ProviderCourseForecasts.Commands.UpsertProviderCourseForecasts;
+﻿using SFA.DAS.Roatp.CourseManagement.Application.ProviderCourseForecasts.Commands.UpsertProviderCourseForecasts;
 using SFA.DAS.Roatp.CourseManagement.Application.ProviderCourseForecasts.Queries.GetProviderCourseForecasts;
 using SFA.DAS.Roatp.CourseManagement.Web.Extensions;
 using SFA.DAS.Roatp.CourseManagement.Web.Models.ShortCourses;
+using System;
+using System.Collections.Generic;
 
 namespace SFA.DAS.Roatp.CourseManagement.Web.Models.Forecasts;
 
@@ -11,13 +11,13 @@ public class CourseForecastsViewModel : CourseForecastsSubmitModel, IBackLink
 {
     public int Ukprn { get; set; }
     public string LarsCode { get; set; }
-    public string CourseDisplayName { get; set; }
     public string LastUpdatedDate { get; set; }
     public bool ShowLastUpdatedDate => !string.IsNullOrEmpty(LastUpdatedDate);
 }
 
 public class CourseForecastsSubmitModel : ShortCourseBaseViewModel
 {
+    public string CourseDisplayName { get; set; }
     public List<ForecastSubmitModel> Forecasts { get; set; }
 }
 
